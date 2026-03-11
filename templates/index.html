@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anveshna - Computer Science Senior | AI/ML Engineer | Full Stack Developer | AWS">
+    <meta name="keywords" content="Computer Science, Machine Learning, Full Stack, AWS, Python, React">
+    <meta name="author" content="Anveshna">
+    <title>Anveshna | CS Senior | AI/ML & Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Anveshna Singh</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#courseworks">Courseworks</a></li>
+                <li><a href="#life">Life Outside Coding</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="/blog">Blog</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Anveshna Singh</h1>
+                <p class="hero-subtitle">Computer Science • Class of 2026</p>
+                <p class="hero-description">
+                    Learning, unlearning, and building systems that actually work.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#about" class="btn btn-primary">About Me</a>
+                    <a href="#skills" class="btn btn-secondary">Skills</a>
+                    <a href="#projects" class="btn btn-secondary">Projects</a>
+                    <a href="#courseworks" class="btn btn-secondary">Courseworks</a>
+                    <a href="#life" class="btn btn-secondary">Life Outside Coding</a>
+                    <a href="#contact" class="btn btn-secondary">Contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-wrapper">
+                <div class="about-image-container">
+                    <div class="image-backdrop"></div>
+                    <div class="image-frame">
+                        <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Anveshna Singh" class="about-image">
+                    </div>
+                </div>
+                <div class="about-content">
+                    <p>
+                        Talk to me for a bit and you'll probably hear something like "wait… I could code that."
+                    </p>
+                    <p>
+                        My interest in technology started with a small IoT project back in high school, and now, I am in my final semester of Computer Science, working with YOLOv11 and experimenting with Apache Spark.
+                    </p>
+                    <p>
+                        I spend most of my time building with Python, C++, and JavaScript, working on projects. And yes, I'm nerdy enough that I want to do this professionally too. I learn fast, adapt quickly, and I'm always happy to unlearn things if there's a better way to build something. Hopefully in the next few years you'll find me happily building systems in a corporate setting, still curious, still learning, and probably saying "wait… I could probably get AI to help me build that".
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-list">
+                {% for project in projects %}
+                <div class="project-item">
+                    <div class="project-item-content">
+                        <h3 class="project-item-name">{{ project.name }}</h3>
+                        <p class="project-item-tech">{{ project.tech_stack }}</p>
+                    </div>
+                    <a href="/project/{{ loop.index0 }}" class="btn btn-secondary">View More</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                {% for category, skill_list in skills.items() %}
+                <div class="skill-category">
+                    <h3 class="skill-category-title">{{ category }}</h3>
+                    <div class="skill-items">
+                        {% for skill in skill_list %}
+                        <span class="skill-item">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Courseworks Section -->
+    <section id="courseworks" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Courseworks</h2>
+            <div class="coursework-grid">
+                <div class="coursework-category">
+                    <h3>Algorithms & Theory</h3>
+                    <ul>
+                        <li>Data Structures & Algorithms</li>
+                        <li>Design and Analysis of Algorithms</li>
+                        <li>Discrete Mathematics</li>
+                    </ul>
+                </div>
+                <div class="coursework-category">
+                    <h3>Systems</h3>
+                    <ul>
+                        <li>Operating Systems</li>
+                        <li>Computer Organization</li>
+                        <li>Programming Languages</li>
+                    </ul>
+                </div>
+                <div class="coursework-category">
+                    <h3>Data & Intelligence</h3>
+                    <ul>
+                        <li>Machine Learning</li>
+                        <li>Big Data Tools & Techniques</li>
+                        <li>Database Systems</li>
+                    </ul>
+                </div>
+                <div class="coursework-category">
+                    <h3>Networking & Security</h3>
+                    <ul>
+                        <li>Computer Networks</li>
+                        <li>Cybersecurity Fundamentals</li>
+                    </ul>
+                </div>
+                <div class="coursework-category">
+                    <h3>Mathematical Foundations</h3>
+                    <ul>
+                        <li>Linear Algebra</li>
+                        <li>Probability & Statistical Inference</li>
+                    </ul>
+                </div>
+                <div class="coursework-category">
+                    <h3>Engineering Practice</h3>
+                    <ul>
+                        <li>Software Engineering</li>
+                        <li>Senior Capstone Project</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Life Outside Coding Section -->
+    <section id="life" class="section">
+        <div class="container">
+            <h2 class="section-title">Life Outside Coding</h2>
+            <div class="about-content">
+                <p>
+                    <strong>Choreography Captain – College Dance Team</strong><br>
+                    Led choreography and rehearsals for the college dance team, performing in multiple collegiate dance competitions and showcases across campuses.
+                </p>
+                <p>
+                    <strong>Visharad in Bharatnatyam (Classical Indian Dance)</strong><br>
+                    Completed Visharad certification (equivalent to a bachelor's degree) in Bharatnatyam, a classical Indian dance form. Years of training built discipline, precision, and a strong connection to cultural roots.
+                </p>
+                <p>
+                    <strong>Public Speaking & Debate</strong><br>
+                    During high school in India, represented my state at 5+ national-level elocution and debate competitions, building strong communication, argumentation, and critical thinking skills.
+                </p>
+                <p>
+                    <strong>Content Creation & Video Editing</strong><br>
+                    Create and edit digital content for online platforms, with several videos crossing 150K+ views. Work includes editing storytelling-driven videos for creators, transitions, and audience engagement.
+                </p>
+                <p>
+                    <strong>Community Service &Hunger Relief Initiatives</strong><br>
+                    Volunteered with Lions Club for 5+ years with hunger eradication initiatives, helping identify families in need and supporting food distribution drives. Contributed to coordinated relief efforts providing meals and essential supplies to underserved communities.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-info-center">
+                <p class="contact-intro">
+                    Open to full-time opportunities starting June 2026. Let's connect!
+                </p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <a href="mailto:anveshnasingh@gmail.com" class="contact-link">anveshnasingh@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Phone</h4>
+                            <a href="tel:+18562574229" class="contact-link">+1 (856) 257-4229</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>LinkedIn</h4>
+                            <a href="https://www.linkedin.com/in/anveshnasingh/" target="_blank" class="contact-link">linkedin.com/in/anveshnasingh</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>GitHub</h4>
+                            <a href="https://github.com/Anveshnaaa" target="_blank" class="contact-link">github.com/Anveshnaaa</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Anveshna Singh. Built with Flask and vanilla JavaScript.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
